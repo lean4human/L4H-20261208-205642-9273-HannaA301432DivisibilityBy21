@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 all binomial coefficients are one. For positive n the k=0 summand vanishes.",
+      "clause": "coefficient-series",
+      "conclusion": "The real sum defines the term a(n) from FORMULA line 3.",
+      "definitions": "The summand is 3^k times the natural binomial coefficient of k² and n, divided by 4^(k+1), in the reals.",
+      "dependencies": "Mathlib Nat.choose and real tsum. At every positive n summability follows from the independently recompiled falling_hasSum specialization.",
+      "hypotheses": "For a fixed n the binomial term grows at most polynomially while the weight decays geometrically.",
+      "nonvacuity": "At n=0 this is a geometric sum with first term 1/4 and value 1. At n=1 the binomial coefficient becomes k².",
+      "quantifiers": "The coefficient is defined at every natural n and the sum ranges over every natural k, starting at zero.",
+      "scope_and_credit": "The formula is given in Paul D. Hanna’s OEIS A301432, revision 7, FORMULA line 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least eligible index is n=1. The n=0 value is 1 and outside the conjecture.",
+      "clause": "positive-index-integer-multiple",
+      "conclusion": "The equality a(n)=21q covers every positive index and implies integrality.",
+      "definitions": "Divisibility of the real series value means equality to the product of 21 and the real image of an integer.",
+      "dependencies": "The exact compiled proposition is definitionally equal to TrureTuring’s HannaA301432Divisibility.claim. The theorem result proves it using HasSum for every n≥1.",
+      "hypotheses": "The sole hypothesis is positivity of n.",
+      "nonvacuity": "The source lists a(1)=21 and a(2)=1512, corresponding to quotients 1 and 72.",
+      "quantifiers": "For every n : ℕ with 1 ≤ n there exists a quotient q : ℤ. The quotient can depend on n.",
+      "scope_and_credit": "The conjecture is Paul D. Hanna’s first COMMENTS line in A301432 revision 7. TrureTuring supplies the subsequent proof at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1be755570d45f2a10fa44bcd0caa29e771084ac3e5b838533e87aca305a0446",
+  "repository": "lean4human/L4H-20261208-205642-9273-HannaA301432DivisibilityBy21",
+  "reviewer_operation": "site-review-h2YINohsJ-nzfy2EQMC-81TZRWfoBQGg9FsYOLUpCUA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS coefficient formula and first COMMENTS line together specify the entire conjecture. The clauses cover the original summation, the positive index quantifier and the integer multiple of 21. The OEIS revision attributes the conjecture to Paul D. Hanna. The fixed TrureTuring declaration provides the subsequent Lean proof.",
+  "source_digest": "e73d07c24ec643cc5a50c149f6248aa6daba527807ba02dafc1fff8fb82b7b75",
+  "target_id": "proposition"
+}

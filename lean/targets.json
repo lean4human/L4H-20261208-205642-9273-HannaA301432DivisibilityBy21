@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205642-9273-HannaA301432DivisibilityBy21",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the term of OEIS A301432 by the real series\n\n$$a(n)=\\sum_{k=0}^{\\infty}\\frac{3^k\\binom{k^2}{n}}{4^{k+1}}.$$\n\nPaul D. Hanna conjectured that $a(n)$ is divisible by $21$ for every positive integer $n$. Prove that\n\n$$\\forall n\\in\\mathbb{Z}_{\\ge 1},\\quad \\exists q\\in\\mathbb{Z},\\quad a(n)=21q.$$",
+          "title": "Hanna’s divisibility-by-21 conjecture for OEIS A301432",
+          "value": "The conjecture extracts an arithmetic constraint from a geometrically weighted sum of square-index binomial coefficients. It asserts integrality together with the fixed divisor $21$ at every positive index. The source lists $a(0)=1$, so the restriction to positive indices is necessary."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，以实数级数定义 OEIS A301432 的第 $n$ 项\n\n$$a(n)=\\sum_{k=0}^{\\infty}\\frac{3^k\\binom{k^2}{n}}{4^{k+1}}.$$\n\nPaul D. Hanna 猜想，对于每个正整数 $n$，$a(n)$ 都能被 $21$ 整除。证明\n\n$$\\forall n\\in\\mathbb{Z}_{\\ge 1},\\quad \\exists q\\in\\mathbb{Z},\\quad a(n)=21q.$$",
+          "title": "Hanna 关于 OEIS A301432 的 21 整除猜想",
+          "value": "该猜想揭示了平方指标二项式系数的几何加权和所满足的算术约束：每个正下标对应的级数值都是 $21$ 的整数倍。原记录列出 $a(0)=1$，因此正下标的限制是必要的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Revision 7, %C (COMMENTS), first line: “a(n) is divisible by 21 for n>0 (conjecture).” %F (FORMULA), third line: “a(n) = Sum_{k>=0} 3^k * binomial(k^2, n) / 4^(k+1).” %I and %A date the entry to March 21, 2018.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the conjecture in the OEIS entry dated March 21, 2018. The TrureTuring project proved the complete positive-index assertion in Lean as D5.S3.ArithSums.HannaA301432Divisibility.result at commit 0f32282effa807a75103fd2a4049cebab2bf2f71. The result follows from the convergent-series theorem falling_hasSum at m=3, which gives an integer quotient with factor 3(2·3+1)=21. Blueprint Definition 1.1, Definition 1.2 and Theorem 1.3 record the source formula, exact claim and proof. The archive qualifies the completeness of its literature search and first-publication priority as unverified.",
+        "revision": "af4917ad4f8bf0f8e1de1b48939eb3d973d3302f",
+        "sha256": "e73d07c24ec643cc5a50c149f6248aa6daba527807ba02dafc1fff8fb82b7b75"
+      },
+      "state": "preparing",
+      "target_digest": "a1a5402a10c6db6e5b09501a4df8c07e235067e102a50ac2e08e13d7d1ceec23"
+    }
+  }
 }

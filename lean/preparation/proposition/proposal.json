@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$a(n)=\\sum_{k=0}^{\\infty}\\frac{3^k\\binom{k^2}{n}}{4^{k+1}}.$$",
+      "id": "coefficient-series",
+      "lean_fragment": "noncomputable def HannaA301432.a (n : ℕ) : ℝ :=\n  ∑' k : ℕ, (3 : ℝ) ^ k * (Nat.choose (k ^ 2) n : ℝ) / (4 : ℝ) ^ (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that $a(n)$ is divisible by $21$ for every positive integer $n$.",
+      "id": "positive-index-integer-multiple",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ q : ℤ, HannaA301432.a n = (21 : ℝ) * (q : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af4917ad4f8bf0f8e1de1b48939eb3d973d3302f",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the real coefficient series and asserts an integer quotient by 21 at each positive index. TrureTuring proves the assertion by identifying the sum using the square-binomial HasSum theorem at m=3.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A301432 revision 7, March 21, 2018. The later Lean proof is from The Omega Institute’s TrureTuring project.",
+      "motivation": "Paul D. Hanna conjectured a fixed arithmetic divisor for coefficients defined by a geometric average of square-index binomial coefficients.",
+      "statement": "For each nonnegative integer $n$, define the term of OEIS A301432 by the real series\n\n$$a(n)=\\sum_{k=0}^{\\infty}\\frac{3^k\\binom{k^2}{n}}{4^{k+1}}.$$\n\nPaul D. Hanna conjectured that $a(n)$ is divisible by $21$ for every positive integer $n$. Prove that\n\n$$\\forall n\\in\\mathbb{Z}_{\\ge 1},\\quad \\exists q\\in\\mathbb{Z},\\quad a(n)=21q.$$",
+      "title": "Hanna’s divisibility-by-21 conjecture for OEIS A301432"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义实数级数，并断言每个正下标对应的级数值都是 21 的整数倍。TrureTuring 将平方二项式级数的 HasSum 定理取 m=3，得到所需的整数商。",
+      "credit": "Paul D. Hanna 在 2018 年 3 月 21 日的 OEIS A301432 第 7 版中提出该猜想。后续 Lean 证明来自 The Omega Institute 的 TrureTuring 项目。",
+      "motivation": "Paul D. Hanna 猜想，对平方指标的二项式系数做几何加权后，所得数列在每个正下标处都有同一个固定因数。",
+      "statement": "对每个非负整数 $n$，以实数级数定义 OEIS A301432 的第 $n$ 项\n\n$$a(n)=\\sum_{k=0}^{\\infty}\\frac{3^k\\binom{k^2}{n}}{4^{k+1}}.$$\n\nPaul D. Hanna 猜想，对于每个正整数 $n$，$a(n)$ 都能被 $21$ 整除。证明\n\n$$\\forall n\\in\\mathbb{Z}_{\\ge 1},\\quad \\exists q\\in\\mathbb{Z},\\quad a(n)=21q.$$",
+      "title": "Hanna 关于 OEIS A301432 的 21 整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205642-9273-HannaA301432DivisibilityBy21",
+  "review_scope": {
+    "boundary_cases": "The sum includes k=0. Ordinary choose(k²,n) vanishes at n>k². At n=0 the sum is 1 by the geometric-series formula, as in the OEIS data. The conjecture starts at n=1.",
+    "correspondence": {
+      "conclusion": "For each such n an integer q exists with a(n)=21q in ℝ. This equality includes integrality of the series value.",
+      "correspondence": "The English and Chinese statements have the same coefficient formula, positive index range and integer quotient as the frozen manuscript and wishpool_target_prop.",
+      "definitions": "For n in ℕ, the real series starts at k=0, using 3^k, the ordinary natural binomial coefficient choose(k²,n), and denominator 4^(k+1).",
+      "hypotheses": "The conjecture has one restriction, positivity of the natural index n. Lean 1 ≤ n is equivalent to 0 < n.",
+      "reviewer": "site-review-h2YINohsJ-nzfy2EQMC-81TZRWfoBQGg9FsYOLUpCUA",
+      "scope": "The first comment is the complete A301432 conjecture. The two divisibility-by-10 conjectures and two finite-expression questions in A301310 and A301311 have separate targets. Václav Kotesovec’s asymptotic formulas are stated as formulas in the fixed records.",
+      "source_statement": "Paul D. Hanna’s OEIS A301432 revision 7, first COMMENTS line, asks for divisibility by 21 at every index n>0. FORMULA line 3 specifies the terms. The entry and author credit are dated March 21, 2018."
+    },
+    "dependencies": "The target uses Mathlib real infinite sums and Nat.choose. The fixed TrureTuring theorem applies falling_hasSum at m=3 and then HasSum.tsum_eq. For n=0 convergence follows from the geometric series with ratio 3/4.",
+    "domains": "n and k are natural numbers. The coefficient is a natural number cast to ℝ. The quotient is an integer cast to ℝ.",
+    "nonvacuity": "The first eligible index is n=1, where the source lists a(1)=21 with integer quotient 1. At each positive n a HasSum theorem verifies convergence to the asserted multiple.",
+    "preparer": "site-publication-af4917ad4f8bf0f8e1de1b48939eb3d973d3302f",
+    "reviewer": "site-review-h2YINohsJ-nzfy2EQMC-81TZRWfoBQGg9FsYOLUpCUA",
+    "source_sha256": "e73d07c24ec643cc5a50c149f6248aa6daba527807ba02dafc1fff8fb82b7b75",
+    "target_digest": "a1a5402a10c6db6e5b09501a4df8c07e235067e102a50ac2e08e13d7d1ceec23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Revision 7, %C (COMMENTS), first line: “a(n) is divisible by 21 for n>0 (conjecture).” %F (FORMULA), third line: “a(n) = Sum_{k>=0} 3^k * binomial(k^2, n) / 4^(k+1).” %I and %A date the entry to March 21, 2018.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the conjecture in the OEIS entry dated March 21, 2018. The TrureTuring project proved the complete positive-index assertion in Lean as D5.S3.ArithSums.HannaA301432Divisibility.result at commit 0f32282effa807a75103fd2a4049cebab2bf2f71. The result follows from the convergent-series theorem falling_hasSum at m=3, which gives an integer quotient with factor 3(2·3+1)=21. Blueprint Definition 1.1, Definition 1.2 and Theorem 1.3 record the source formula, exact claim and proof. The archive qualifies the completeness of its literature search and first-publication priority as unverified.",
+    "revision": "af4917ad4f8bf0f8e1de1b48939eb3d973d3302f",
+    "sha256": "e73d07c24ec643cc5a50c149f6248aa6daba527807ba02dafc1fff8fb82b7b75"
+  },
+  "source_digest": "e73d07c24ec643cc5a50c149f6248aa6daba527807ba02dafc1fff8fb82b7b75",
+  "sources": {
+    "README.md": {
+      "sha256": "e73d07c24ec643cc5a50c149f6248aa6daba527807ba02dafc1fff8fb82b7b75"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Data.Nat.Choose.Basic\n\n/-- OEIS A301432, third FORMULA line, as a real infinite sum. -/\nnoncomputable def HannaA301432.a (n : ℕ) : ℝ :=\n  ∑' k : ℕ, (3 : ℝ) ^ k * (Nat.choose (k ^ 2) n : ℝ) / (4 : ℝ) ^ (k + 1)\n\n/-- OEIS A301432, first COMMENTS line, revision 7 (March 21, 2018). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ q : ℤ, HannaA301432.a n = (21 : ℝ) * (q : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "a1a5402a10c6db6e5b09501a4df8c07e235067e102a50ac2e08e13d7d1ceec23"
+  },
+  "target_id": "proposition"
+}
